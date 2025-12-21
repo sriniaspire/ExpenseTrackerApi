@@ -38,6 +38,7 @@ namespace ExpenseTracker.Controllers
         {
             if (!ModelState.IsValid) return ValidationProblem(ModelState);
 
+            model.Id = 0; // Ensure Id is not set by client for new records
             _db.ExpenseRecords.Add(model);
             await _db.SaveChangesAsync();
 
