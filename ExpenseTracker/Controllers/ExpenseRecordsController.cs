@@ -2,10 +2,14 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ExpenseTracker.Data;
 using ExpenseTracker.Models;
+using Microsoft.AspNetCore.Authorization;
+
 
 namespace ExpenseTracker.Controllers
 {
+    
     [ApiController]
+    [Authorize]
     [Route("[controller]")]
     public class ExpenseRecordsController : ControllerBase
     {
@@ -38,7 +42,8 @@ namespace ExpenseTracker.Controllers
         {
             if (!ModelState.IsValid) return ValidationProblem(ModelState);
 
-            model.Id = 0; // Ensure Id is not set by client for new records
+            var maxId = await _db.ExpenseRecords.MaxAsync(e => (int?)e.Id) ?? 0;
+            model.Id = maxId + 1;
             _db.ExpenseRecords.Add(model);
             await _db.SaveChangesAsync();
 
