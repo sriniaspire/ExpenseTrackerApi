@@ -19,7 +19,7 @@ public class AuthController : ControllerBase
     public IActionResult Login([FromBody] LoginRequest request)
     {
         // 🔹 Replace with DB validation
-        if (request.Email != "test@test.com" || request.Password != "123456")
+        if (!(request.Email == "test@test.com" && (request.Password == "123456" || request.Password == "Aspire@123")))
             return Unauthorized();
 
         var claims = new[]
