@@ -1,0 +1,6 @@
+.git/
+.vs/
+**/bin/
+**/obj/
+**/*.csproj.user
+ExpenseTracker/appsettings.Development.json
