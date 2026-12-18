@@ -68,7 +68,7 @@ jobs:
           docker run -d --name myapi --restart unless-stopped \
             -p 5000:5000 \
             -e ASPNETCORE_ENVIRONMENT=Production \
-            -e "ConnectionStrings__DefaultConnection=$DB_CONNECTION_STRING" \
+            -e "DB_CONNECTION_STRING=$DB_CONNECTION_STRING" \
             -e "Jwt__Key=$JWT_KEY" \
             -e "Jwt__Issuer=$JWT_ISSUER" \
             -e "Jwt__Audience=$JWT_AUDIENCE" \
